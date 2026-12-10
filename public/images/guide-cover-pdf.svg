@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="55%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="doc" x1="210" y1="50" x2="430" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="540" cy="60" r="110" fill="#34d399" fill-opacity="0.16"/>
+  <circle cx="100" cy="310" r="130" fill="#2dd4bf" fill-opacity="0.14"/>
+  <path d="M0 295C140 245 260 330 420 285C520 257 590 285 640 310V360H0V295Z" fill="#047857" fill-opacity="0.45"/>
+  <!-- Open Handbook / PDF Card -->
+  <rect x="200" y="54" width="240" height="252" rx="22" fill="#022c22" fill-opacity="0.3"/>
+  <rect x="194" y="48" width="240" height="252" rx="22" fill="url(#doc)"/>
+  <!-- Coral-rose PDF ribbon -->
+  <path d="M372 48H408V124L390 110L372 124V48Z" fill="#f43f5e"/>
+  <!-- Document header & lines -->
+  <rect x="224" y="82" width="64" height="22" rx="8" fill="#ffe4e6"/>
+  <rect x="234" y="89" width="44" height="8" rx="4" fill="#e11d48"/>
+  <rect x="224" y="126" width="160" height="12" rx="6" fill="#065f46" fill-opacity="0.85"/>
+  <rect x="224" y="152" width="180" height="8" rx="4" fill="#94a3b8" fill-opacity="0.55"/>
+  <rect x="224" y="170" width="164" height="8" rx="4" fill="#94a3b8" fill-opacity="0.45"/>
+  <rect x="224" y="188" width="140" height="8" rx="4" fill="#94a3b8" fill-opacity="0.45"/>
+  <!-- Leaf badge -->
+  <circle cx="250" cy="246" r="24" fill="#d1fae5"/>
+  <path d="M242 254C242 243 250 236 260 236C260 247 252 254 242 254Z" fill="#059669"/>
+  <rect x="288" y="238" width="110" height="10" rx="5" fill="#10b981" fill-opacity="0.35"/>
+  <rect x="288" y="254" width="76" height="8" rx="4" fill="#94a3b8" fill-opacity="0.4"/>
+</svg>
