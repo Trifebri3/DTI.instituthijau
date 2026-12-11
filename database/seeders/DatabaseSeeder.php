@@ -155,55 +155,261 @@ class DatabaseSeeder extends Seeder
             $serviceMap[$s['slug']] = $rec->id;
         }
 
+        Guide::whereIn('slug', [
+            'cara-mendaftar-program',
+            'panduan-login-sso',
+            'buku-panduan-elearning-pdf',
+            'video-tutorial-elearning',
+            'solusi-kendala-login',
+        ])->delete();
+
         $guides = [
             [
                 'digital_service_id' => $serviceMap['program'],
-                'category' => 'Panduan Pendaftaran',
-                'title' => 'Cara Mendaftar Program & Melengkapi Biodata',
-                'slug' => 'cara-mendaftar-program',
-                'format' => 'web',
-                'summary' => 'Langkah registrasi akun, memilih program aktif, dan melengkapi profil peserta.',
-                'content' => "1. Buka https://program.instituthijauindonesia.or.id\n2. Klik Daftar atau Masuk dengan Google.\n3. Lengkapi data profil dan alamat.\n4. Pilih program yang tersedia dan kirim formulir pendaftaran.",
+                'category' => 'Panduan Akun',
+                'title' => 'Panduan Pembuatan Akun di Portal Program IHI',
+                'slug' => 'panduan-pembuatan-akun-program-ihi',
+                'format' => 'pdf',
+                'summary' => 'Langkah registrasi akun baru (Google atau formulir email), verifikasi alamat email, login, dan pengisian biodata awal peserta.',
+                'pdf_path' => 'dti/guides/Panduan_Pembuatan_Akun_Program_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Ringkasan Panduan</h2>
+<p>Setiap calon peserta program, seminar, maupun pengguna layanan ekosistem pembelajaran Institut Hijau Indonesia wajib memiliki akun resmi melalui <strong>Portal Program IHI</strong> (<code>https://program.instituthijauindonesia.or.id/register</code>).</p>
+<h3>Materi yang Dibahas di Dalam Buku Panduan</h3>
+<ol>
+  <li><strong>Registrasi Akun Baru:</strong> Pilihan <em>Daftar Cepat dengan Google</em> atau pengisian formulir email (Nama Lengkap, Username, Email Aktif, Nomor WhatsApp +62, Kata Sandi, serta persetujuan Syarat &amp; Ketentuan).</li>
+  <li><strong>Verifikasi Email:</strong> Cara mengecek tautan verifikasi di kotak masuk/spam dan mengirim ulang email verifikasi.</li>
+  <li><strong>Login &amp; Lengkapi Biodata Awal:</strong> Masuk ke akun, melengkapi profil domisili pada <em>Identity Gate</em>, dan memperbarui data melalui menu <em>Identitas Lengkap</em>.</li>
+</ol>
+<blockquote><strong>Tips:</strong> Gunakan nama lengkap sesuai identitas resmi karena nama tersebut otomatis digunakan pada piagam dan sertifikat program.</blockquote>
+HTML,
                 'is_popular' => true,
             ],
             [
-                'digital_service_id' => $serviceMap['in-portal'],
+                'digital_service_id' => $serviceMap['program'],
                 'category' => 'Panduan Akun',
-                'title' => 'Panduan Login SSO & Pengaturan Akun',
-                'slug' => 'panduan-login-sso',
-                'format' => 'web',
-                'summary' => 'Cara masuk menggunakan Google Sign-In dan mengatasi kendala lupa password.',
-                'content' => "1. Untuk peserta umum, login melalui program.instituthijauindonesia.or.id.\n2. Untuk civitas internal (@instituthijauindonesia.or.id), login melalui in.instituthijauindonesia.or.id.\n3. Jika lupa password, gunakan fitur Lupa Password atau masuk via Google.",
+                'title' => 'Panduan Akses SSO untuk Layanan Ekosistem IHI',
+                'slug' => 'panduan-akses-sso-layanan-ihi',
+                'format' => 'pdf',
+                'summary' => 'Cara menggunakan satu akun Portal Program untuk masuk otomatis (Single Sign-On) ke E-Learning, Portal Alumni, Green Forum, dan CARE Melayani.',
+                'pdf_path' => 'dti/guides/Panduan_Akses_SSO_Layanan_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Satu Akun untuk Semua Layanan Pembelajaran IHI</h2>
+<p>Melalui fitur <strong>Integrasi Sistem (SSO)</strong> di sidebar kiri Dashboard Portal Program, Anda dapat berpindah aplikasi tanpa perlu login ulang.</p>
+<ul>
+  <li><strong>E-Learning [SSO]:</strong> Akses kelas daring, materi, presensi, tugas, kuis, dan E-Raport.</li>
+  <li><strong>Portal Alumni [SSO]:</strong> Akses Alumni Digital ID, jejaring lulusan, dan peta dampak nasional.</li>
+  <li><strong>Green Forum [SSO]:</strong> Ruang diskusi komunitas, polling, dan Pindai Rekan Terdekat.</li>
+  <li><strong>CARE Melayani [SSO]:</strong> Pengajuan tiket bantuan, konsultasi, dan pelacakan pengaduan.</li>
+</ul>
+<blockquote><strong>Catatan:</strong> Apabila terjadi sesi habis saat redirect SSO, silakan keluar terlebih dahulu lalu login ulang melalui Portal Program atau IN Portal.</blockquote>
+HTML,
+                'is_popular' => true,
+            ],
+            [
+                'digital_service_id' => $serviceMap['program'],
+                'category' => 'Panduan Program',
+                'title' => 'Manual Book Lengkap Portal Program IHI (Semua Fitur)',
+                'slug' => 'manual-book-lengkap-portal-program-ihi',
+                'format' => 'pdf',
+                'summary' => 'Dokumentasi menyeluruh seluruh fitur publik & peserta pada program.instituthijauindonesia.or.id.',
+                'pdf_path' => 'dti/guides/Manual_Book_Lengkap_Portal_Program_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Cakupan Manual Book Lengkap</h2>
+<ul>
+  <li><strong>Bab 1 — Beranda Publik &amp; Statistik:</strong> Program terbuka, agenda seminar, peta sebaran peserta, dan FAQ.</li>
+  <li><strong>Bab 2 — Akun, Identitas &amp; Overview Dashboard:</strong> Navigasi peserta, verifikasi akun, dan tombol integrasi SSO.</li>
+  <li><strong>Bab 3 — Katalog Program &amp; Dashboard Internal:</strong> Formulir seleksi bertahap, Announcement Gate, Biodata Program, dan Pos Pelayanan GTU.</li>
+  <li><strong>Bab 4 — Seminar, Alumni, Piagam &amp; CARE:</strong> Tiket event, verifikasi alumni, unduh piagam QR Code, dan bantuan CARE.</li>
+</ul>
+HTML,
+                'is_popular' => true,
+            ],
+            [
+                'digital_service_id' => $serviceMap['program'],
+                'category' => 'Panduan Pendaftaran',
+                'title' => 'Manual Book Pendaftaran Program IHI',
+                'slug' => 'manual-book-pendaftaran-program-ihi',
+                'format' => 'pdf',
+                'summary' => 'Panduan memilih program di katalog, mengisi formulir seleksi bertahap, menyimpan draf, dan mengirim salinan jawaban ke email.',
+                'pdf_path' => 'dti/guides/Manual_Book_Pendaftaran_Program_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Alur Pendaftaran Program Langkah demi Langkah</h2>
+<ol>
+  <li>Pastikan akun sudah terverifikasi email dan biodata dasar sudah lengkap.</li>
+  <li>Buka menu <strong>Katalog Program</strong> dan pilih program yang berstatus dibuka.</li>
+  <li>Isi formulir seleksi bertahap (<em>Google Form Style</em>). Gunakan tombol <strong>Simpan Draf</strong> jika ingin melanjutkan nanti.</li>
+  <li>Centang <strong>Kirimkan salinan jawaban ke email saya</strong> sebelum menekan tombol kirim.</li>
+  <li>Pantau status seleksi dan pengumuman tahap berikutnya pada <strong>Overview Dashboard</strong>.</li>
+</ol>
+HTML,
+                'is_popular' => true,
+            ],
+            [
+                'digital_service_id' => $serviceMap['program'],
+                'category' => 'Panduan Program',
+                'title' => 'Manual Book Verifikasi Alumni IHI',
+                'slug' => 'manual-book-verifikasi-alumni-ihi',
+                'format' => 'pdf',
+                'summary' => 'Cara memeriksa status kealumnian, mengajukan verifikasi berkas kelulusan secara manual bagi angkatan terdahulu, dan cek keaslian QR publik.',
+                'pdf_path' => 'dti/guides/Manual_Book_Verifikasi_Alumni_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Verifikasi Otomatis vs Verifikasi Manual</h2>
+<ul>
+  <li><strong>Otomatis:</strong> Peserta yang lulus program melalui sistem terbaru otomatis tercatat di menu <strong>Portal Alumni</strong>.</li>
+  <li><strong>Verifikasi Manual:</strong> Lulusan angkatan terdahulu dapat membuka menu <em>Verifikasi Manual Alumni</em>, memilih program (atau <em>Program Lama / Angkatan Terdahulu</em>), dan mengunggah scan piagam/bukti kelulusan (JPG, PNG, atau PDF maks. 5MB).</li>
+  <li><strong>Verifikasi Publik:</strong> Setiap alumni terverifikasi memperoleh tautan dan QR Code resmi untuk validasi keabsahan oleh instansi/mitra.</li>
+</ul>
+HTML,
+                'is_popular' => false,
+            ],
+            [
+                'digital_service_id' => $serviceMap['program'],
+                'category' => 'Panduan Program',
+                'title' => 'Manual Book Lihat Piagam, Sertifikat & Seminar IHI',
+                'slug' => 'manual-book-piagam-sertifikat-seminar-ihi',
+                'format' => 'pdf',
+                'summary' => 'Panduan mengakses, mengunduh PDF, dan memverifikasi keaslian piagam program maupun sertifikat seminar/webinar IHI.',
+                'pdf_path' => 'dti/guides/Manual_Book_Piagam_Sertifikat_Seminar_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Jalur Mengakses Piagam &amp; Sertifikat</h2>
+<ol>
+  <li><strong>Piagam Program:</strong> Buka menu <strong>Sertifikat &amp; Piagam</strong> di Dashboard Portal Program untuk mengunduh PDF piagam kelulusan (lengkapi survei evaluasi jika diminta).</li>
+  <li><strong>Sertifikat Seminar / Event:</strong> Daftar seminar di menu <strong>Seminar &amp; Event</strong>, isi presensi menggunakan nomor tiket saat acara berlangsung, lalu cetak sertifikat pada dashboard event.</li>
+  <li><strong>Verifikasi QR Code:</strong> Pindai QR Code pada dokumen untuk memverifikasi keaslian sertifikat secara online.</li>
+</ol>
+HTML,
                 'is_popular' => true,
             ],
             [
                 'digital_service_id' => $serviceMap['e-learning'],
                 'category' => 'Panduan E-Learning',
-                'title' => 'Buku Panduan Peserta E-Learning IHI (PDF)',
-                'slug' => 'buku-panduan-elearning-pdf',
+                'title' => 'Panduan Lengkap Peserta E-Learning IHI (LMS)',
+                'slug' => 'panduan-lengkap-peserta-elearning-ihi',
                 'format' => 'pdf',
-                'summary' => 'Dokumen PDF lengkap cara mengakses kelas, materi, tugas, ujian, dan sertifikat.',
-                'pdf_url' => 'https://e-learning.instituthijauindonesia.or.id',
-                'is_popular' => true,
-            ],
-            [
-                'digital_service_id' => $serviceMap['e-learning'],
-                'category' => 'Panduan Program',
-                'title' => 'Video Tutorial: Mengakses Kelas & Mengumpulkan Tugas',
-                'slug' => 'video-tutorial-elearning',
-                'format' => 'video',
-                'summary' => 'Panduan visual langkah demi langkah menggunakan LMS Institut Hijau Indonesia.',
-                'video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                'summary' => 'Panduan khusus peserta dalam mengakses ruang kelas, materi, presensi, tugas, kuis online, AI Learning Buddy, dan E-Raport PDF.',
+                'pdf_path' => 'dti/guides/Panduan_Lengkap_Peserta_E_Learning_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Fitur Utama Peserta di E-Learning IHI</h2>
+<ul>
+  <li><strong>Kelasku &amp; Jadwal Kalender:</strong> Pantau daftar kelas aktif, status kelas, dan agenda mendatang.</li>
+  <li><strong>Ruang Kelas &amp; Progress Kelulusan:</strong> Pantau 4 indikator kelulusan (Bahan Bacaan, Tugas, Kuis, Kehadiran Presensi) secara real-time.</li>
+  <li><strong>Materi &amp; Presensi:</strong> Baca modul/tonton video lalu klik <strong>Tandai Selesai</strong>; isi presensi sesuai jam buka sesi.</li>
+  <li><strong>Tugas &amp; Kuis Online:</strong> Unggah tugas sebelum tenggat dan kerjakan kuis sesuai durasi &amp; batas percobaan.</li>
+  <li><strong>AI Learning Buddy &amp; E-Raport PDF:</strong> Gunakan tombol <em>AI Buddy</em> untuk bantuan belajar dan unduh E-Raport program dalam format PDF.</li>
+</ul>
+HTML,
                 'is_popular' => true,
             ],
             [
                 'digital_service_id' => $serviceMap['care'],
                 'category' => 'Panduan Teknis',
-                'title' => 'Solusi Kendala Login & Cache Browser',
-                'slug' => 'solusi-kendala-login',
-                'format' => 'web',
-                'summary' => 'Langkah cepat mengatasi sesi kedaluwarsa, error SSO, atau tampilan tidak termuat.',
-                'content' => "1. Pastikan browser tidak memblokir cookie pihak pertama.\n2. Hapus cache/cookies untuk domain instituthijauindonesia.or.id atau coba mode Incognito.\n3. Jika kendala berlanjut, hubungi itsupport@instituthijauindonesia.or.id.",
+                'title' => 'Panduan Lengkap CARE Melayani (Helpdesk Terpadu)',
+                'slug' => 'panduan-lengkap-care-melayani-ihi',
+                'format' => 'pdf',
+                'summary' => 'Cara mengajukan tiket bantuan/konsultasi, melacak nomor tiket CARE-YYYY-XXXX, membalas petugas, dan memberi feedback kepuasan.',
+                'pdf_path' => 'dti/guides/Panduan_Lengkap_CARE_Melayani_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Alur Layanan CARE Melayani</h2>
+<ol>
+  <li>Login via SSO Portal Program / IN Portal pada <code>https://care.instituthijauindonesia.or.id</code>.</li>
+  <li>Pilih kategori layanan yang dibutuhkan, isi subjek &amp; kronologi, lalu kirim untuk memperoleh nomor tiket <code>CARE-YYYY-XXXX</code>.</li>
+  <li>Pantau progres penanganan melalui menu <strong>Tiket Saya</strong> atau halaman <strong>Lacak Tiket</strong>, balas pesan petugas, dan berikan rating setelah selesai.</li>
+</ol>
+HTML,
+                'is_popular' => false,
+            ],
+            [
+                'digital_service_id' => $serviceMap['alumni'],
+                'category' => 'Panduan Program',
+                'title' => 'Panduan Lengkap Alumni Impact Network IHI',
+                'slug' => 'panduan-lengkap-alumni-impact-network-ihi',
+                'format' => 'pdf',
+                'summary' => 'Panduan Galeri Dampak Publik, Alumni Digital ID, Home Feed, National Impact Map, Alumni Directory, Opportunity Center, dan Chapters.',
+                'pdf_path' => 'dti/guides/Panduan_Lengkap_Alumni_Impact_Network_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Ekosistem Jejaring Alumni IHI</h2>
+<ul>
+  <li><strong>Public Impact Gallery:</strong> Jelajahi cerita, prestasi, proyek, peta dampak nasional, dan portofolio publik alumni.</li>
+  <li><strong>Dashboard &amp; Alumni Digital ID:</strong> Kelola portofolio publik, emblem program, dan <em>Digital Certificate Vault</em> (gunakan tombol <strong>Sync Portal</strong> untuk sinkronisasi).</li>
+  <li><strong>National Impact Map &amp; Opportunity Center:</strong> Laporkan aksi dampak lokal (<em>+ Lapor Dampak</em>), bagikan peluang kolaborasi, dan bergabung ke Regional Chapters.</li>
+</ul>
+HTML,
+                'is_popular' => false,
+            ],
+            [
+                'digital_service_id' => $serviceMap['green-forum'],
+                'category' => 'Panduan Program',
+                'title' => 'Panduan Lengkap Green Forum IHI',
+                'slug' => 'panduan-lengkap-green-forum-ihi',
+                'format' => 'pdf',
+                'summary' => 'Cara berdiskusi, membuat polling, bergabung dengan komunitas, mengirim pesan langsung (DM), dan menggunakan Pindai Rekan Terdekat.',
+                'pdf_path' => 'dti/guides/Panduan_Lengkap_Green_Forum_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Berjejaring &amp; Berdiskusi di Green Forum</h2>
+<ul>
+  <li><strong>Home / Feed:</strong> Buat topik diskusi, polling, beri reaksi, komentar, repost, dan simpan topik favorit.</li>
+  <li><strong>Explore &amp; Komunitas:</strong> Cari diskusi berdasarkan <code>#hashtag</code> atau filter program, serta bergabung ke komunitas tematik.</li>
+  <li><strong>Pindai Rekan (Nearby Peers Radar):</strong> Temukan rekan gerakan hijau di sekitar kota/radius Anda dengan enkripsi lokasi AES-256 dan kontrol privasi penuh.</li>
+  <li><strong>Pesan Langsung (DM):</strong> Kirim pesan pribadi antaranggota forum dan aktifkan notifikasi real-time.</li>
+</ul>
+HTML,
+                'is_popular' => false,
+            ],
+            [
+                'digital_service_id' => $serviceMap['in-portal'],
+                'category' => 'Panduan Akun',
+                'title' => 'Panduan Pengguna IN Portal (Gerbang SSO Internal IHI)',
+                'slug' => 'panduan-pengguna-in-portal-ihi',
+                'format' => 'pdf',
+                'summary' => 'Panduan portal satu pintu internal untuk civitas @instituthijauindonesia.or.id dalam mengakses seluruh aplikasi IHI via Google Workspace SSO.',
+                'pdf_path' => 'dti/guides/Panduan_Pengguna_IN_Portal_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Gerbang Satu Pintu Civitas Internal IHI</h2>
+<p><strong>IN Portal</strong> (<code>https://in.instituthijauindonesia.or.id</code>) adalah hub autentikasi Google Workspace resmi bagi tim internal IHI untuk masuk sekali klik ke Shortlink, IHI Meet, KMO, Portal Program, E-Learning, hingga panel Admin DTI.</p>
+HTML,
+                'is_popular' => true,
+            ],
+            [
+                'digital_service_id' => $serviceMap['shortlink'],
+                'category' => 'Panduan Teknis',
+                'title' => 'Panduan Lengkap Shortlink IHI (ihi.my.id)',
+                'slug' => 'panduan-lengkap-shortlink-ihi',
+                'format' => 'pdf',
+                'summary' => 'Cara membuat tautan pendek resmi ihi.my.id, kustomisasi slug, mengunduh QR Code, dan memantau statistik klik pribadi.',
+                'pdf_path' => 'dti/guides/Panduan_Lengkap_Shortlink_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>Pemendek Tautan Resmi ihi.my.id</h2>
+<p>Digunakan oleh tim internal IHI melalui IN Portal SSO untuk membuat tautan pendek <code>https://ihi.my.id/...</code> lengkap dengan QR Code dan statistik klik pribadi per akun.</p>
+HTML,
+                'is_popular' => false,
+            ],
+            [
+                'digital_service_id' => $serviceMap['meet'],
+                'category' => 'Panduan Teknis',
+                'title' => 'Panduan Lengkap IHI Meet (Zoom Booking System)',
+                'slug' => 'panduan-lengkap-ihi-meet-booking-zoom',
+                'format' => 'pdf',
+                'summary' => 'Panduan pemesanan jadwal Zoom otomatis, deteksi bentrok & koordinasi Breakout Room, pembuatan link meeting, dan undangan email peserta.',
+                'pdf_path' => 'dti/guides/Panduan_Lengkap_IHI_Meet_Booking_Zoom.pdf',
+                'content' => <<<'HTML'
+<h2>Booking Zoom Otomatis Tanpa Pencatatan Manual</h2>
+<p>Melalui <code>https://meet.instituthijauindonesia.or.id</code>, staf internal dapat memesan jadwal Zoom dalam hitungan detik, mengecek bentrok real-time, mengirim notifikasi Breakout Room otomatis bila jadwal bersamaan, dan mengirim undangan email ke peserta rapat.</p>
+HTML,
+                'is_popular' => false,
+            ],
+            [
+                'digital_service_id' => $serviceMap['kmo'],
+                'category' => 'Panduan Teknis',
+                'title' => 'Panduan Lengkap KMO (Content Management System IHI)',
+                'slug' => 'panduan-lengkap-kmo-content-management-ihi',
+                'format' => 'pdf',
+                'summary' => 'Panduan pengajuan request konten terpusat, review & approval, delegasi tugas tim media/program, QC, dan unggah bukti publikasi.',
+                'pdf_path' => 'dti/guides/Panduan_Lengkap_KMO_Content_Management_IHI.pdf',
+                'content' => <<<'HTML'
+<h2>One Gate. Multiple Teams. One Integrated Workflow.</h2>
+<p><strong>KMO</strong> (<code>https://kmo.instituthijauindonesia.or.id</code>) mengelola seluruh kebutuhan konten dan publikasi IHI dari pengajuan request, persetujuan pusat, distribusi ke tim pelaksana, QC, hingga verifikasi bukti tayang.</p>
+HTML,
                 'is_popular' => false,
             ],
         ];

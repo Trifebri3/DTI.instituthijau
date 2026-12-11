@@ -63,7 +63,14 @@
 
         @if($guide->format === 'pdf')
             @php
-                $pdfHref = $guide->pdf_path ? asset('storage/' . $guide->pdf_path) : $guide->pdf_url;
+                $pdfBasename = $guide->pdf_path ? basename($guide->pdf_path) : null;
+                if ($guide->pdf_path && file_exists(public_path('storage/' . $guide->pdf_path))) {
+                    $pdfHref = asset('storage/' . $guide->pdf_path);
+                } elseif ($pdfBasename && file_exists(public_path('docs/manual-book/' . $pdfBasename))) {
+                    $pdfHref = asset('docs/manual-book/' . $pdfBasename);
+                } else {
+                    $pdfHref = $guide->pdf_path ? asset('storage/' . $guide->pdf_path) : $guide->pdf_url;
+                }
                 $canPreviewPdf = $guide->pdf_path || ($pdfHref && preg_match('/\.pdf(\?.*)?$/i', $pdfHref));
             @endphp
             <div class="space-y-3">
